@@ -366,19 +366,19 @@ export default function Home() {
           </div>
 
           {/* Filter & Search */}
-          <div className="flex flex-col sm:flex-row gap-3">
-            <div className="relative">
-              <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="relative h-10 flex items-center">
+              <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 pointer-events-none" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Tìm tên app, đuôi file..."
-                className="h-10 pl-9 pr-4 rounded-full bg-zinc-950 border border-white/15 text-sm text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-amber-400 w-full sm:w-60"
+                className="h-10 pl-9 pr-4 rounded-full bg-zinc-950 border border-white/15 text-sm text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-amber-400 w-full sm:w-56"
               />
             </div>
 
-            <div className="flex flex-wrap gap-1.5 p-1 rounded-full bg-zinc-950 border border-white/15">
+            <div className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-zinc-950 border border-white/15">
               {(
                 [
                   { id: "all", label: "Tất cả" },
@@ -391,7 +391,7 @@ export default function Home() {
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                     filter === tab.id
                       ? "bg-amber-400 text-black"
                       : "text-zinc-400 hover:text-white"
