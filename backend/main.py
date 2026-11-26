@@ -73,11 +73,14 @@ def _get_cookie_file() -> str | None:
 
 
 def _base_ydl_opts(extra: dict | None = None) -> dict:
-    """Build common yt-dlp options with Node.js runtime, optional proxy, and optional cookies."""
+    """Build common yt-dlp options with fast timeouts, Node.js runtime, optional proxy, and optional cookies."""
     opts: dict = {
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
+        "socket_timeout": 15,
+        "retries": 2,
+        "extractor_retries": 1,
         "js_runtimes": {"node": {}},
     }
     proxy_url = os.getenv("YT_PROXY", "").strip()
@@ -92,19 +95,28 @@ def _base_ydl_opts(extra: dict | None = None) -> dict:
 
 
 def _run_ydl_with_fallback(url: str, extra_opts: dict, download: bool) -> dict:
-    """Run yt-dlp with fallback player clients for YouTube cloud compatibility."""
-    client_attempts: list[dict] = [
-        {},
-        {"extractor_args": {"youtube": {"player_client": ["android_vr", "web_safari", "web"]}}},
-        {"extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}}},
-    ]
+    """Run yt-dlp with fast YouTube client ordering for low-CPU cloud containers."""
+    has_cookies = bool(os.getenv("YT_COOKIES_B64", "").strip())
+    if has_cookies:
+        client_attempts: list[dict] = [
+            {"extractor_args": {"youtube": {"player_client": ["tv", "web"]}}},
+            {"extractor_args": {"youtube": {"player_client": ["android_vr"]}}},
+        ]
+    else:
+        client_attempts = [
+            {"extractor_args": {"youtube": {"player_client": ["android_vr", "web"]}}},
+            {},
+        ]
+
     last_error: Exception | None = None
-    for attempt in client_attempts:
+    for idx, attempt in enumerate(client_attempts, start=1):
         opts = _base_ydl_opts({**extra_opts, **attempt})
         try:
+            print(f"[MazDownloader] Attempt {idx} (cookies={has_cookies}): {attempt}", flush=True)
             with yt_dlp.YoutubeDL(opts) as ydl:
                 return ydl.extract_info(url, download=download)
         except yt_dlp.utils.DownloadError as exc:
+            print(f"[MazDownloader] Attempt {idx} failed: {exc}", flush=True)
             last_error = exc
             continue
     raise last_error or RuntimeError("Không thể trích xuất thông tin video.")
