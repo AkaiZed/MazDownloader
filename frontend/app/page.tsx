@@ -385,15 +385,21 @@ export default function Home() {
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-amber-300">
-                      {item.platform === "apk" ? (
-                        <Smartphone className="w-5 h-5" />
-                      ) : item.platform === "exe" ? (
-                        <Cpu className="w-5 h-5" />
-                      ) : (
-                        <Package className="w-5 h-5" />
-                      )}
-                    </div>
+                    {item.name.toLowerCase().includes("mazgeter") ? (
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-500/25 shrink-0">
+                        <Download className="w-5 h-5 text-white stroke-[2.5]" />
+                      </div>
+                    ) : (
+                      <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-amber-300 shrink-0">
+                        {item.platform === "apk" ? (
+                          <Smartphone className="w-5 h-5" />
+                        ) : item.platform === "exe" ? (
+                          <Cpu className="w-5 h-5" />
+                        ) : (
+                          <Package className="w-5 h-5" />
+                        )}
+                      </div>
+                    )}
                     <div>
                       <h3 className="text-lg font-semibold text-white">
                         {item.name}
