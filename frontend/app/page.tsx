@@ -196,38 +196,32 @@ export default function Home() {
       </header>
 
       {/* Hero Section — Black Hole Aesthetic */}
-      <section className="relative min-h-[86vh] flex flex-col justify-between max-w-6xl w-full mx-auto px-5 pt-10 pb-14">
-        {/* Ambient Black Hole Visual Centerpiece */}
+      <section className="relative min-h-[88vh] flex flex-col justify-between max-w-6xl w-full mx-auto px-5 sm:px-8 pt-10 pb-14">
+        {/* High-res Gargantua Black Hole Centerpiece */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
         >
-          <div className="relative w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] md:w-[680px] md:h-[680px] flex items-center justify-center">
-            {/* Outer warm accretion halo */}
-            <div className="absolute inset-8 rounded-full bg-radial from-amber-500/25 via-orange-600/10 to-transparent blur-3xl" />
-
-            {/* Gravitational lensing upper & lower arcs */}
-            <div className="absolute w-[78%] h-[78%] rounded-full border-[14px] sm:border-[22px] border-amber-400/25 blur-[2px] shadow-[0_0_90px_rgba(245,158,11,0.35)]" />
-            <div className="absolute w-[76%] h-[76%] rounded-full border border-amber-200/45 animate-spin-slow" />
-
-            {/* Horizontal accretion disk */}
-            <div className="absolute w-[128%] h-[22%] rounded-[100%] border-y-[10px] sm:border-y-[16px] border-amber-400/50 bg-gradient-to-r from-transparent via-amber-500/25 to-transparent blur-[3px] shadow-[0_0_70px_rgba(245,158,11,0.45)]" />
-            <div className="absolute w-[115%] h-[14%] rounded-[100%] border-y border-amber-200/60" />
-
-            {/* Inner photon ring & event horizon */}
-            <div className="relative w-[42%] h-[42%] rounded-full bg-black border border-amber-300/60 shadow-[0_0_50px_rgba(251,191,36,0.45),inset_0_0_40px_rgba(0,0,0,1)]" />
+          <div className="relative w-full max-w-[1080px] aspect-video flex items-center justify-center">
+            <img
+              src="/black-hole.jpg"
+              alt=""
+              className="w-full h-full object-contain mix-blend-screen opacity-95 select-none"
+            />
+            {/* Seamless radial fade to #000000 */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,#000000_92%)]" />
           </div>
         </div>
 
         {/* Top-left Hero Title */}
         <div className="relative z-10 pt-2">
-          <h1 className="text-5xl sm:text-7xl font-semibold tracking-tight text-white">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white">
             MazDownloader
           </h1>
         </div>
 
         {/* Bottom Left + Bottom Right Hero Content */}
-        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-40 sm:pt-56">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-44 sm:pt-56">
           <div className="max-w-sm space-y-4">
             <p className="text-xl sm:text-2xl font-medium text-white leading-snug">
               Cổng phát hành &amp; tải ứng dụng
@@ -258,13 +252,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="md:text-right space-y-1">
+          <div className="md:text-right space-y-1 shrink-0">
             <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-amber-300/90">
               <Sparkles className="w-3.5 h-3.5" />
               All-new Hub 2.0
             </div>
             <p
-              className="text-5xl sm:text-7xl italic font-normal text-white leading-[0.95]"
+              className="text-5xl sm:text-6xl lg:text-7xl italic font-normal text-white leading-[0.95] pr-1"
               style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
             >
               Release
