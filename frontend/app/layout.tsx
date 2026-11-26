@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,19 +12,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const playfair = Playfair_Display({
+  variable: "--font-serif-display",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
-  title: "MazDownloader — Tải Video MP4 & Nhạc MP3 Trực Tuyến",
+  title: "MazDownloader — Cổng Tải Phần Mềm & Dự Án (.exe / .apk)",
   description:
-    "Công cụ tải video MP4 chất lượng cao và trích xuất âm thanh MP3 trực tuyến nhanh chóng, tiện lợi.",
+    "Nền tảng phát hành và tải trực tiếp các ứng dụng Windows (.exe), Android (.apk) và mã nguồn từ các dự án của Nguyễn Đình Mạnh (AkaiZed).",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased dark scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100 selection:bg-rose-500/30 selection:text-rose-200">
+      <body className="min-h-full flex flex-col bg-black text-zinc-100 selection:bg-amber-500/30 selection:text-amber-200">
         {children}
       </body>
     </html>
