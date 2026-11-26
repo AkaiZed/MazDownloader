@@ -1,3 +1,4 @@
+import base64
 import os
 import re
 import shutil
@@ -58,17 +59,58 @@ def _safe_unicode_name(name: str, fallback: str = "mazdownload") -> str:
     return cleaned[:120] or fallback
 
 
-def _extract_video_info(url: str) -> dict:
-    """Extract media metadata and available quality options using yt-dlp."""
-    ydl_opts = {
+def _get_cookie_file() -> str | None:
+    """Decode optional base64-encoded cookies from YT_COOKIES_B64 env var."""
+    raw = os.getenv("YT_COOKIES_B64", "").strip()
+    if not raw:
+        return None
+    cookie_path = Path(tempfile.gettempdir()) / "mazdl_cookies.txt"
+    try:
+        cookie_path.write_bytes(base64.b64decode(raw))
+        return str(cookie_path)
+    except Exception:
+        return None
+
+
+def _base_ydl_opts(extra: dict | None = None) -> dict:
+    """Build common yt-dlp options with Node.js runtime and optional cookies."""
+    opts: dict = {
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
-        "skip_download": True,
+        "js_runtimes": {"node": {}},
     }
+    cookie_file = _get_cookie_file()
+    if cookie_file:
+        opts["cookiefile"] = cookie_file
+    if extra:
+        opts.update(extra)
+    return opts
+
+
+def _run_ydl_with_fallback(url: str, extra_opts: dict, download: bool) -> dict:
+    """Run yt-dlp with fallback player clients for YouTube cloud compatibility."""
+    client_attempts: list[dict] = [
+        {},
+        {"extractor_args": {"youtube": {"player_client": ["android_vr", "web_safari", "web"]}}},
+        {"extractor_args": {"youtube": {"player_client": ["tv_embedded", "android_vr"]}}},
+    ]
+    last_error: Exception | None = None
+    for attempt in client_attempts:
+        opts = _base_ydl_opts({**extra_opts, **attempt})
+        try:
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                return ydl.extract_info(url, download=download)
+        except yt_dlp.utils.DownloadError as exc:
+            last_error = exc
+            continue
+    raise last_error or RuntimeError("Không thể trích xuất thông tin video.")
+
+
+def _extract_video_info(url: str) -> dict:
+    """Extract media metadata and available quality options using yt-dlp."""
     try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=False)
+        info = _run_ydl_with_fallback(url, {"skip_download": True}, download=False)
     except yt_dlp.utils.DownloadError as exc:
         raise HTTPException(status_code=400, detail=f"Không thể lấy thông tin video: {exc}") from exc
     except Exception as exc:
@@ -151,9 +193,8 @@ def _download_media(url: str, media_format: str, quality: str) -> tuple[Path, Pa
         ydl_opts["merge_output_format"] = "mp4"
 
     try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=True)
-            title = info.get("title") or "mazdownload"
+        info = _run_ydl_with_fallback(url, ydl_opts, download=True)
+        title = info.get("title") or "mazdownload"
     except Exception as exc:
         shutil.rmtree(temp_dir, ignore_errors=True)
         raise HTTPException(status_code=400, detail=f"Tải video thất bại: {exc}") from exc
