@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import EarthGlobe from "@/components/EarthGlobe";
 import {
   ArrowRight,
@@ -50,6 +50,16 @@ export default function Home() {
     title: string;
     message: string;
   } | null>(null);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  }, []);
 
   const supportsCustomPicker = useMemo(() => {
     return typeof window !== "undefined" && "showSaveFilePicker" in window;
