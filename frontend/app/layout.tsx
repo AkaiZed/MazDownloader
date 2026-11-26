@@ -19,7 +19,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "MazDownloader — Cổng Tải Phần Mềm & Dự Án (.exe / .apk)",
+  title: "Maz tải phần mềm",
   description:
     "Nền tảng phát hành và tải trực tiếp các ứng dụng Windows (.exe), Android (.apk) và mã nguồn từ các dự án của Nguyễn Đình Mạnh (AkaiZed).",
 };

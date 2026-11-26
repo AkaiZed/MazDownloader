@@ -122,7 +122,7 @@ export default function EarthGlobe() {
   };
 
   return (
-    <div className="relative w-[330px] h-[330px] sm:w-[520px] sm:h-[520px] md:w-[640px] md:h-[640px] flex items-center justify-center">
+    <div className="relative w-[380px] h-[380px] sm:w-[580px] sm:h-[580px] md:w-[700px] md:h-[700px] flex items-center justify-center">
       {/* Atmospheric space halo */}
       <div className="pointer-events-none absolute inset-6 rounded-full bg-radial from-sky-500/20 via-blue-600/10 to-transparent blur-3xl" />
 

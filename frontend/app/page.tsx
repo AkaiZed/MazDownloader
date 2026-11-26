@@ -135,15 +135,31 @@ export default function Home() {
       {/* Top Floating Navigation */}
       <header className="sticky top-0 z-40 bg-black/75 backdrop-blur-xl border-b border-white/5">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-          {/* Brand Monogram */}
+          {/* Brand Logo */}
           <a
             href="#"
-            className="flex items-center gap-2.5 text-white font-mono tracking-[0.2em] text-sm font-bold"
+            className="flex items-center gap-2.5 text-white group"
           >
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300">
-              M·Z
-            </span>
-            <span className="hidden sm:inline text-xs uppercase text-zinc-300 tracking-widest">
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              className="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:scale-105"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="navMazGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#38bdf8" />
+                  <stop offset="55%" stopColor="#3b82f6" />
+                  <stop offset="100%" stopColor="#818cf8" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="#070d1a" />
+              <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#navMazGrad)" strokeOpacity="0.5" strokeWidth="2.5" />
+              <circle cx="32" cy="32" r="20" stroke="url(#navMazGrad)" strokeWidth="2.2" strokeOpacity="0.35" strokeDasharray="6 4" />
+              <path d="M18 42V22L27.5 34L32 28L36.5 34L46 22V42" stroke="url(#navMazGrad)" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M32 14V24M32 24L28.5 20.5M32 24L35.5 20.5" stroke="#7dd3fc" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="hidden sm:inline text-xs font-semibold uppercase text-zinc-200 tracking-[0.18em]">
               MazDownloader
             </span>
           </a>
@@ -197,24 +213,21 @@ export default function Home() {
       </header>
 
       {/* Hero Section — Interactive 3D Earth Globe */}
-      <section className="relative min-h-[88vh] flex flex-col justify-between max-w-6xl w-full mx-auto px-5 sm:px-8 pt-10 pb-14">
+      <section className="relative min-h-[90vh] flex flex-col justify-between max-w-6xl w-full mx-auto px-5 sm:px-8 pt-8 pb-12">
         {/* Draggable 3D Earth Centerpiece */}
         <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
           <EarthGlobe />
         </div>
 
         {/* Top-left Hero Title */}
-        <div className="pointer-events-none relative z-10 pt-2 flex items-start justify-between gap-4">
+        <div className="pointer-events-none relative z-10 pt-1">
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white">
             MazDownloader
           </h1>
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-sky-300/90 backdrop-blur-md">
-            Kéo chuột để xoay Trái Đất
-          </span>
         </div>
 
         {/* Bottom Left + Bottom Right Hero Content */}
-        <div className="pointer-events-none relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-44 sm:pt-56">
+        <div className="pointer-events-none relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-56 sm:pt-72">
           <div className="max-w-sm space-y-4">
             <p className="text-xl sm:text-2xl font-medium text-white leading-snug">
               Cổng phát hành &amp; tải ứng dụng
