@@ -159,8 +159,8 @@ export default function Home() {
               <path d="M18 42V22L27.5 34L32 28L36.5 34L46 22V42" stroke="url(#navMazGrad)" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M32 14V24M32 24L28.5 20.5M32 24L35.5 20.5" stroke="#7dd3fc" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span className="hidden sm:inline text-xs font-semibold uppercase text-zinc-200 tracking-[0.18em]">
-              MazDownloader
+            <span className="hidden sm:inline text-sm font-semibold text-zinc-100 tracking-wide">
+              Maz Downloader
             </span>
           </a>
 
@@ -213,21 +213,14 @@ export default function Home() {
       </header>
 
       {/* Hero Section — Interactive 3D Earth Globe */}
-      <section className="relative min-h-[90vh] flex flex-col justify-between max-w-6xl w-full mx-auto px-5 sm:px-8 pt-8 pb-12">
+      <section className="relative min-h-[90vh] flex flex-col justify-end max-w-6xl w-full mx-auto px-5 sm:px-8 pt-8 pb-12">
         {/* Draggable 3D Earth Centerpiece */}
         <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
           <EarthGlobe />
         </div>
 
-        {/* Top-left Hero Title */}
-        <div className="pointer-events-none relative z-10 pt-1">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white">
-            MazDownloader
-          </h1>
-        </div>
-
         {/* Bottom Left + Bottom Right Hero Content */}
-        <div className="pointer-events-none relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-56 sm:pt-72">
+        <div className="pointer-events-none relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-72 sm:pt-80">
           <div className="max-w-sm space-y-4">
             <p className="text-xl sm:text-2xl font-medium text-white leading-snug">
               Cổng phát hành &amp; tải ứng dụng
