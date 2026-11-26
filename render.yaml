@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: mazdownloader-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://mazdownload.vercel.app,http://localhost:3000
