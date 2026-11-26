@@ -64,15 +64,15 @@ export const DEMO_RELEASES: ReleaseItem[] = [
     highlights: ["Android 8.0+", "Đồng bộ WebCarMaz", "Demo Preview"],
   },
   {
-    id: "mazgetter-win",
-    name: "MazGetter",
+    id: "mazgeter-win",
+    name: "MazGeter",
     tagline: "Công cụ tải video MP4 & nhạc MP3 đa nền tảng",
     description:
       "Bản đóng gói gọn nhẹ hỗ trợ tải video và trích xuất âm thanh chất lượng cao trực tiếp trên máy tính.",
     version: "v1.0.0",
     platform: "zip",
     platformLabel: "Portable (.zip)",
-    fileName: "MazGetter-Portable-v1.0.0.zip",
+    fileName: "MazGeter-Portable-v1.0.0.zip",
     fileSize: "38.5 MB",
     updatedAt: "27/11/2026",
     repoUrl: "https://github.com/AkaiZed/MazDownloader",
