@@ -66,21 +66,29 @@ export const DEMO_RELEASES: ReleaseItem[] = [
   {
     id: "mazgeter-win",
     name: "MazGeter",
-    tagline: "Công cụ tải video MP4 & nhạc MP3 đa nền tảng",
+    tagline: "Trình tải AIO đa luồng, Torrent & cắt video/sóng âm MP3/MP4",
     description:
-      "Bản đóng gói gọn nhẹ hỗ trợ tải video và trích xuất âm thanh chất lượng cao trực tiếp trên máy tính.",
-    version: "v1.0.0",
-    platform: "zip",
-    platformLabel: "Portable (.zip)",
-    fileName: "MazGeter-Portable-v1.0.0.zip",
-    fileSize: "38.5 MB",
+      "Ứng dụng Windows đóng gói sẵn aria2c, yt-dlp & FFmpeg. Hỗ trợ chọn thư mục giải nén, tự tạo Windows Search, kèm Uninstall, cắt sóng âm luyện nghe & kích âm 200%.",
+    version: "v1.1.0",
+    platform: "exe",
+    platformLabel: "Windows (.exe)",
+    fileName: "MazGeter-Setup-1.1.0.exe",
+    fileSize: "210.2 MB",
     updatedAt: "27/11/2026",
-    repoUrl: "https://github.com/AkaiZed/MazDownloader",
-    highlights: ["Giải nén chạy ngay", "Hỗ trợ MP4 & MP3", "Demo Preview"],
+    repoUrl: "https://github.com/AkaiZed/MazGeter",
+    downloadUrl:
+      "https://github.com/AkaiZed/MazGeter/releases/download/v1.1.0/MazGeter-Setup-1.1.0.exe",
+    highlights: ["Chọn thư mục cài + Uninstall", "Tự tạo Windows Search", "Nhúng sẵn FFmpeg + yt-dlp + aria2c"],
   },
 ];
 
 export const GITHUB_REPOS = [
+  {
+    name: "MazGeter",
+    desc: "Trình tải All-in-One Desktop cho Windows (aria2c + yt-dlp + FFmpeg + Waveform Trimmer).",
+    lang: "TypeScript • Electron",
+    url: "https://github.com/AkaiZed/MazGeter",
+  },
   {
     name: "MazDownloader",
     desc: "Cổng phát hành & tải file (.exe / .apk / .zip) chính thức.",

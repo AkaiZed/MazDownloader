@@ -61,10 +61,6 @@ export default function Home() {
     window.scrollTo(0, 0);
   }, []);
 
-  const supportsCustomPicker = useMemo(() => {
-    return typeof window !== "undefined" && "showSaveFilePicker" in window;
-  }, []);
-
   const filteredReleases = useMemo(() => {
     return DEMO_RELEASES.filter((item) => {
       const matchesFilter = filter === "all" || item.platform === filter;
@@ -78,55 +74,13 @@ export default function Home() {
     });
   }, [filter, query]);
 
-  const handleDownload = async (
-    item: ReleaseItem,
-    mode: "default" | "custom"
-  ) => {
+  const handleDownload = (item: ReleaseItem) => {
     if (!item.downloadUrl) {
       setNotice({
         title: `Bản Demo: ${item.fileName}`,
         message:
-          mode === "custom"
-            ? "Đây là giao diện demo. Khi bạn gắn link file thật (.exe / .apk / GitHub Release), nút này sẽ mở hộp thoại cho người dùng chọn thư mục lưu trên máy."
-            : "Đây là giao diện demo. Khi bạn gắn link file thật (.exe / .apk / GitHub Release), trình duyệt sẽ tải trực tiếp file này vào thư mục Downloads.",
+          "Đây là giao diện demo. Khi bạn gắn link file thật (.exe / .apk / GitHub Release), trình duyệt sẽ tải trực tiếp file này về máy.",
       });
-      return;
-    }
-
-    if (mode === "custom") {
-      if (!supportsCustomPicker) {
-        setNotice({
-          title: "Trình duyệt chưa hỗ trợ",
-          message:
-            "Tính năng chọn thư mục trực tiếp chỉ hỗ trợ trên Chrome hoặc Edge. Vui lòng dùng nút Tải về mặc định.",
-        });
-        return;
-      }
-
-      try {
-        const picker = window as unknown as {
-          showSaveFilePicker: (opts: {
-            suggestedName: string;
-          }) => Promise<FileSystemFileHandle>;
-        };
-        const handle = await picker.showSaveFilePicker({
-          suggestedName: item.fileName,
-        });
-        const res = await fetch(item.downloadUrl);
-        if (!res.ok || !res.body) throw new Error("Không thể tải file.");
-        const writable = await handle.createWritable();
-        await res.body.pipeTo(writable);
-        setNotice({
-          title: "Tải xuống hoàn tất",
-          message: `Đã lưu ${item.fileName} vào thư mục bạn đã chọn.`,
-        });
-      } catch (err) {
-        if (err instanceof DOMException && err.name === "AbortError") return;
-        setNotice({
-          title: "Không thể lưu file",
-          message: "Có lỗi khi ghi file hoặc CORS từ nguồn tải chưa cho phép.",
-        });
-      }
       return;
     }
 
@@ -379,7 +333,7 @@ export default function Home() {
               Danh mục tải xuống
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold text-white">
-              Ứng dụng &amp; Gói cài đặt (Demo)
+              Ứng dụng &amp; Gói cài đặt
             </h2>
           </div>
 
@@ -470,31 +424,24 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+              <div className="pt-3 border-t border-white/10 flex flex-row gap-2.5">
                 <button
                   type="button"
-                  onClick={() => handleDownload(item, "default")}
+                  onClick={() => handleDownload(item)}
                   className="flex-1 h-10 px-4 rounded-xl bg-white text-black hover:bg-amber-400 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   Tải về ({item.platform.toUpperCase()})
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleDownload(item, "custom")}
-                  className="h-10 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 text-xs font-medium flex items-center justify-center gap-2 transition cursor-pointer"
-                >
-                  <FolderOpen className="w-4 h-4 text-amber-300" />
-                  Chọn nơi lưu...
-                </button>
                 <a
                   href={item.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title="Xem mã nguồn trên GitHub"
-                  className="h-10 w-10 shrink-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition"
+                  title="Xem mã nguồn & bản phát hành trên GitHub"
+                  className="h-10 px-3.5 shrink-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 hover:text-white text-xs font-medium flex items-center justify-center gap-2 transition"
                 >
                   <GitHubIcon className="w-4 h-4" />
+                  <span>GitHub</span>
                 </a>
               </div>
             </div>
