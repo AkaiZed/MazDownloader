@@ -72,17 +72,18 @@ def _get_cookie_file() -> str | None:
         return None
 
 
-def _base_ydl_opts(extra: dict | None = None) -> dict:
-    """Build common yt-dlp options with fast timeouts, Node.js runtime, optional proxy, and optional cookies."""
+def _base_ydl_opts(extra: dict | None = None, with_node: bool = False) -> dict:
+    """Build common yt-dlp options with fast timeouts, optional Node.js runtime, proxy, and cookies."""
     opts: dict = {
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
-        "socket_timeout": 15,
+        "socket_timeout": 12,
         "retries": 2,
         "extractor_retries": 1,
-        "js_runtimes": {"node": {}},
     }
+    if with_node:
+        opts["js_runtimes"] = {"node": {}}
     proxy_url = os.getenv("YT_PROXY", "").strip()
     if proxy_url:
         opts["proxy"] = proxy_url
@@ -98,21 +99,22 @@ def _run_ydl_with_fallback(url: str, extra_opts: dict, download: bool) -> dict:
     """Run yt-dlp with fast YouTube client ordering for low-CPU cloud containers."""
     has_cookies = bool(os.getenv("YT_COOKIES_B64", "").strip())
     if has_cookies:
-        client_attempts: list[dict] = [
-            {"extractor_args": {"youtube": {"player_client": ["tv", "web"]}}},
-            {"extractor_args": {"youtube": {"player_client": ["android_vr"]}}},
+        client_attempts: list[tuple[dict, bool]] = [
+            ({"extractor_args": {"youtube": {"player_client": ["tv_embedded"]}}}, False),
+            ({"extractor_args": {"youtube": {"player_client": ["android_vr"]}}}, False),
+            ({"extractor_args": {"youtube": {"player_client": ["web"]}}}, True),
         ]
     else:
         client_attempts = [
-            {"extractor_args": {"youtube": {"player_client": ["android_vr", "web"]}}},
-            {},
+            ({"extractor_args": {"youtube": {"player_client": ["android_vr"]}}}, False),
+            ({}, True),
         ]
 
     last_error: Exception | None = None
-    for idx, attempt in enumerate(client_attempts, start=1):
-        opts = _base_ydl_opts({**extra_opts, **attempt})
+    for idx, (attempt, use_node) in enumerate(client_attempts, start=1):
+        opts = _base_ydl_opts({**extra_opts, **attempt}, with_node=use_node)
         try:
-            print(f"[MazDownloader] Attempt {idx} (cookies={has_cookies}): {attempt}", flush=True)
+            print(f"[MazDownloader] Attempt {idx} (cookies={has_cookies}, node={use_node}): {attempt}", flush=True)
             with yt_dlp.YoutubeDL(opts) as ydl:
                 return ydl.extract_info(url, download=download)
         except yt_dlp.utils.DownloadError as exc:
@@ -230,6 +232,7 @@ def health_check():
     """Health check endpoint."""
     return {
         "status": "ok",
+        "version": "1.1.0",
         "service": "MazDownloader API",
         "cookies_configured": bool(os.getenv("YT_COOKIES_B64", "").strip()),
         "proxy_configured": bool(os.getenv("YT_PROXY", "").strip()),
