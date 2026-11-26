@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -49,6 +49,65 @@ export default function Home() {
     title: string;
     message: string;
   } | null>(null);
+
+  const heroRef = useRef<HTMLElement | null>(null);
+  const blackHoleLayerRef = useRef<HTMLDivElement | null>(null);
+  const glowLayerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = 0;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const rect = hero.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      targetX = Math.max(-1, Math.min(1, nx));
+      targetY = Math.max(-1, Math.min(1, ny));
+    };
+
+    const handlePointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+    };
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.065;
+      currentY += (targetY - currentY) * 0.065;
+
+      if (blackHoleLayerRef.current) {
+        const tx = currentX * 26;
+        const ty = currentY * 18;
+        const rx = -currentY * 6;
+        const ry = currentX * 8;
+        blackHoleLayerRef.current.style.transform = `perspective(1200px) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+
+      if (glowLayerRef.current) {
+        const gx = currentX * 55;
+        const gy = currentY * 40;
+        glowLayerRef.current.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    hero.addEventListener("pointermove", handlePointerMove);
+    hero.addEventListener("pointerleave", handlePointerLeave);
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      hero.removeEventListener("pointermove", handlePointerMove);
+      hero.removeEventListener("pointerleave", handlePointerLeave);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const supportsCustomPicker = useMemo(() => {
     return typeof window !== "undefined" && "showSaveFilePicker" in window;
@@ -196,17 +255,30 @@ export default function Home() {
       </header>
 
       {/* Hero Section — Black Hole Aesthetic */}
-      <section className="relative min-h-[88vh] flex flex-col justify-between max-w-6xl w-full mx-auto px-5 sm:px-8 pt-10 pb-14">
-        {/* High-res Gargantua Black Hole Centerpiece */}
+      <section
+        ref={heroRef}
+        className="relative min-h-[88vh] flex flex-col justify-between max-w-6xl w-full mx-auto px-5 sm:px-8 pt-10 pb-14"
+      >
+        {/* High-res Gargantua Black Hole Centerpiece with Mouse Parallax */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
         >
-          <div className="relative w-full max-w-[1080px] aspect-video flex items-center justify-center">
+          {/* Interactive mouse-following ambient aura */}
+          <div
+            ref={glowLayerRef}
+            className="absolute w-[520px] h-[520px] rounded-full bg-radial from-amber-500/18 via-orange-500/5 to-transparent blur-3xl will-change-transform"
+          />
+
+          {/* 3D tilting & breathing Black Hole layer */}
+          <div
+            ref={blackHoleLayerRef}
+            className="relative w-full max-w-[1080px] aspect-video flex items-center justify-center will-change-transform"
+          >
             <img
               src="/black-hole.jpg"
               alt=""
-              className="w-full h-full object-contain mix-blend-screen opacity-95 select-none"
+              className="w-full h-full object-contain mix-blend-screen opacity-95 select-none animate-blackhole-float"
             />
             {/* Seamless radial fade to #000000 */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,#000000_92%)]" />

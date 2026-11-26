@@ -31,3 +31,19 @@ body {
 .animate-spin-slow {
   animation: spinSlow 45s linear infinite;
 }
+
+@keyframes blackHoleFloat {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1) contrast(1.02);
+  }
+  50% {
+    transform: scale(1.028) rotate(0.6deg);
+    filter: brightness(1.08) contrast(1.06);
+  }
+}
+
+.animate-blackhole-float {
+  animation: blackHoleFloat 9s ease-in-out infinite;
+}
