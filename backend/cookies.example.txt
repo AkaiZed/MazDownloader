@@ -1,0 +1,10 @@
+# Netscape HTTP Cookie File
+# Đây là file MẪU (MOCK) để tham khảo định dạng cookies.txt cho yt-dlp.
+# Khi dùng thật, hãy export cookies từ trình duyệt bằng extension "Get cookies.txt LOCALLY"
+# rồi chạy script encode_cookies.ps1 để tạo chuỗi Base64 cho biến YT_COOKIES_B64.
+
+.youtube.com	TRUE	/	TRUE	1799999999	CONSENT	YES+cb.20260101-00-p0.vi+FX+000
+.youtube.com	TRUE	/	TRUE	1799999999	PREF	tz=Asia.Ho_Chi_Minh&hl=vi
+.youtube.com	TRUE	/	TRUE	1799999999	SID	MOCK_SID_REPLACE_WITH_REAL_COOKIE
+.youtube.com	TRUE	/	TRUE	1799999999	HSID	MOCK_HSID_REPLACE_WITH_REAL_COOKIE
+.youtube.com	TRUE	/	TRUE	1799999999	SSID	MOCK_SSID_REPLACE_WITH_REAL_COOKIE

@@ -73,13 +73,16 @@ def _get_cookie_file() -> str | None:
 
 
 def _base_ydl_opts(extra: dict | None = None) -> dict:
-    """Build common yt-dlp options with Node.js runtime and optional cookies."""
+    """Build common yt-dlp options with Node.js runtime, optional proxy, and optional cookies."""
     opts: dict = {
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
         "js_runtimes": {"node": {}},
     }
+    proxy_url = os.getenv("YT_PROXY", "").strip()
+    if proxy_url:
+        opts["proxy"] = proxy_url
     cookie_file = _get_cookie_file()
     if cookie_file:
         opts["cookiefile"] = cookie_file
@@ -213,7 +216,13 @@ def _download_media(url: str, media_format: str, quality: str) -> tuple[Path, Pa
 @app.get("/api/health")
 def health_check():
     """Health check endpoint."""
-    return {"status": "ok", "service": "MazDownloader API"}
+    return {
+        "status": "ok",
+        "service": "MazDownloader API",
+        "cookies_configured": bool(os.getenv("YT_COOKIES_B64", "").strip()),
+        "proxy_configured": bool(os.getenv("YT_PROXY", "").strip()),
+        "ffmpeg_available": bool(shutil.which("ffmpeg")),
+    }
 
 
 @app.post("/api/info")

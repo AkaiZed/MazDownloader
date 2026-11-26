@@ -61,10 +61,23 @@ Mở trình duyệt tại `http://localhost:3000`.
 
 ## Triển khai trực tuyến (Deploy)
 
-1. **Backend (`backend/`):**
-   - Triển khai bằng Docker (`backend/Dockerfile`) lên Railway, Render, Fly.io hoặc VPS riêng.
-   - Thiết lập biến môi trường `ALLOWED_ORIGINS=https://mazdownload.vercel.app`.
+1. **Backend (`backend/`) — Chọn 1 trong 2 nền tảng miễn phí:**
+   - **Hugging Face Spaces (Khuyên dùng - 2 vCPU, 16GB RAM Free):**
+     1. Tạo Space mới trên Hugging Face -> chọn **SDK: Docker** -> **Blank**.
+     2. Tạo `README.md` trong Space với phần đầu:
+        ```yaml
+        ---
+        title: MazDownloader API
+        sdk: docker
+        app_port: 7860
+        ---
+        ```
+     3. Upload thư mục `backend/` (hoặc kết nối GitHub) và đặt biến môi trường `PORT=7860`, `ALLOWED_ORIGINS=https://mazdownloader.vercel.app`.
+   - **Render (Free):**
+     - Import repo bằng `render.yaml`.
+   - **Biến môi trường tùy chọn cho YouTube trên Cloud:**
+     - `YT_COOKIES_B64`: Chuỗi Base64 của file `cookies.txt` (xem mẫu mock tại `backend/cookies.example.txt`, tạo chuỗi bằng `backend/encode_cookies.ps1`).
+     - `YT_PROXY`: URL proxy dân cư (nếu có), ví dụ `http://user:pass@host:port`.
 2. **Frontend (`frontend/`):**
-   - Kết nối repo GitHub vào **Vercel**, đặt **Root Directory** là `frontend`.
-   - Đặt tên dự án trên Vercel là `mazdownload` để sử dụng tên miền `mazdownload.vercel.app` (nếu tên miền chưa có người đăng ký).
+   - Deploy trên **Vercel** với Root Directory là `frontend`.
    - Thêm biến môi trường `NEXT_PUBLIC_API_URL` trỏ tới URL của Backend đã deploy.
