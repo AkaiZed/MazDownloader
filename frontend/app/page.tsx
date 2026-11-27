@@ -179,8 +179,8 @@ export default function Home() {
       {/* Hero Section — Interactive 3D Earth Globe */}
       <section className="relative min-h-[82vh] flex flex-col justify-between sm:justify-end max-w-6xl w-full mx-auto px-5 sm:px-8 pt-4 pb-12">
         {/* Draggable 3D Earth Centerpiece */}
-        <div className="absolute inset-0 flex items-start justify-center pt-6 sm:pt-2 overflow-hidden">
-          <div className="-translate-y-4 sm:-translate-y-8">
+        <div className="absolute inset-0 flex items-start justify-center pt-12 sm:pt-2 overflow-hidden">
+          <div className="sm:-translate-y-8">
             <EarthGlobe />
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function Home() {
         </div>
 
         {/* Bottom Left + Bottom Right Hero Content */}
-        <div className="pointer-events-none relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-52 sm:pt-72">
+        <div className="pointer-events-none relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-[380px] sm:pt-72">
           <div className="max-w-sm space-y-4">
             <p className="text-xl sm:text-2xl font-medium text-white leading-snug">
               Cổng phát hành &amp; tải ứng dụng
