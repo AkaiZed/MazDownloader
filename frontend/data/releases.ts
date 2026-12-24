@@ -19,19 +19,21 @@ export type ReleaseItem = {
 
 export const DEMO_RELEASES: ReleaseItem[] = [
   {
-    id: "remotepc-win",
-    name: "RemotePC Desktop",
-    tagline: "Điều khiển & giám sát máy tính từ xa",
+    id: "konmenu-win",
+    name: "KonMenu Launcher",
+    tagline: "Launcher song ngữ cho bộ K-ON! Desktop Accessory",
     description:
-      "Ứng dụng máy chủ Windows giúp kết nối, truyền màn hình và thao tác chuột/phím từ xa với độ trễ thấp.",
-    version: "v1.2.0",
+      "Bật/tắt nhân vật, đồng hồ, lịch; đổi hình nền, con trỏ chuột, icon và giọng nói trên Windows. Cần tải thêm bộ tài nguyên K-ON! theo hướng dẫn trên GitHub để sử dụng.",
+    version: "v0.1.0",
     platform: "exe",
     platformLabel: "Windows (.exe)",
-    fileName: "RemotePC-Setup-v1.2.0.exe",
-    fileSize: "42.5 MB",
-    updatedAt: "26/11/2026",
-    repoUrl: "https://github.com/AkaiZed/RemotePC",
-    highlights: ["Windows 10 / 11 (x64)", "Hỗ trợ chọn thư mục cài đặt", "Demo Preview"],
+    fileName: "KonMenu-Setup-0.1.0.exe",
+    fileSize: "3.2 MB",
+    updatedAt: "22/12/2026",
+    repoUrl: "https://github.com/AkaiZed/konmenu-launcher",
+    downloadUrl:
+      "https://github.com/AkaiZed/konmenu-launcher/releases/download/v0.1.0/KonMenu-Setup-0.1.0.exe",
+    highlights: ["Windows 10 / 11", "Song ngữ Việt / Anh", "Cần bộ tài nguyên K-ON!"],
   },
   {
     id: "remotepc-android",
