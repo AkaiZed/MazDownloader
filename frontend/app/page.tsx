@@ -110,18 +110,8 @@ export default function Home() {
               className="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:scale-105"
               aria-hidden="true"
             >
-              <defs>
-                <linearGradient id="navMazGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#38bdf8" />
-                  <stop offset="55%" stopColor="#3b82f6" />
-                  <stop offset="100%" stopColor="#818cf8" />
-                </linearGradient>
-              </defs>
-              <rect width="64" height="64" rx="16" fill="#070d1a" />
-              <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#navMazGrad)" strokeOpacity="0.5" strokeWidth="2.5" />
-              <circle cx="32" cy="32" r="20" stroke="url(#navMazGrad)" strokeWidth="2.2" strokeOpacity="0.35" strokeDasharray="6 4" />
-              <path d="M18 42V22L27.5 34L32 28L36.5 34L46 22V42" stroke="url(#navMazGrad)" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M32 14V24M32 24L28.5 20.5M32 24L35.5 20.5" stroke="#7dd3fc" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+              <rect width="64" height="64" rx="14" fill="#f7f7f9" />
+              <path d="M11 13h15v18h-8l14 15 14-15h-8V13h15v38H11Z" fill="#161823" />
             </svg>
             <span className="hidden sm:inline text-sm font-semibold text-zinc-100 tracking-wide">
               Maz Downloader
