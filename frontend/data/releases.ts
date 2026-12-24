@@ -11,7 +11,8 @@ export type ReleaseItem = {
   fileName: string;
   fileSize: string;
   updatedAt: string;
-  repoUrl: string;
+  /** Để trống nếu repo riêng tư; nút GitHub sẽ được ẩn */
+  repoUrl?: string;
   /** Để trống nếu đang là bản demo; khi có link thật (.exe/.apk), nút Tải sẽ tải trực tiếp */
   downloadUrl?: string;
   highlights: string[];
@@ -47,7 +48,6 @@ export const DEMO_RELEASES: ReleaseItem[] = [
     fileName: "RemotePC-Mobile-v1.2.0.apk",
     fileSize: "18.4 MB",
     updatedAt: "26/11/2026",
-    repoUrl: "https://github.com/AkaiZed/RemotePC",
     highlights: ["Android 9.0+", "Touchpad & bàn phím ảo", "Demo Preview"],
   },
   {

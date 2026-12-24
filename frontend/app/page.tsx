@@ -436,16 +436,18 @@ export default function Home() {
                   <Download className="w-4 h-4" />
                   Tải về ({item.platform.toUpperCase()})
                 </button>
-                <a
-                  href={item.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Xem mã nguồn & bản phát hành trên GitHub"
-                  className="h-10 px-3.5 shrink-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 hover:text-white text-xs font-medium flex items-center justify-center gap-2 transition"
-                >
-                  <GitHubIcon className="w-4 h-4" />
-                  <span>GitHub</span>
-                </a>
+                {item.repoUrl && (
+                  <a
+                    href={item.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Xem mã nguồn & bản phát hành trên GitHub"
+                    className="h-10 px-3.5 shrink-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 hover:text-white text-xs font-medium flex items-center justify-center gap-2 transition"
+                  >
+                    <GitHubIcon className="w-4 h-4" />
+                    <span>GitHub</span>
+                  </a>
+                )}
               </div>
             </div>
           ))}
