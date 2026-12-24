@@ -110,8 +110,12 @@ export default function Home() {
               className="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:scale-105"
               aria-hidden="true"
             >
-              <rect width="64" height="64" rx="14" fill="#f7f7f9" />
-              <path d="M11 13h15v18h-8l14 15 14-15h-8V13h15v38H11Z" fill="#161823" />
+              {/* Một màu duy nhất, phần tối là khoảng rỗng: trình duyệt ép chế độ tối không làm mất hình */}
+              <path
+                fill="#f7f7f9"
+                fillRule="evenodd"
+                d="M14 0h36a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0ZM11 13h15v18h-8l14 15 14-15h-8V13h15v38H11Z"
+              />
             </svg>
             <span className="hidden sm:inline text-sm font-semibold text-zinc-100 tracking-wide">
               Maz Downloader
