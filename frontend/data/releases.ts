@@ -71,15 +71,15 @@ export const DEMO_RELEASES: ReleaseItem[] = [
     tagline: "Trình tải AIO đa luồng, Torrent & cắt video/sóng âm MP3/MP4",
     description:
       "Ứng dụng Windows đóng gói sẵn aria2c, yt-dlp & FFmpeg. Hỗ trợ chọn thư mục giải nén, tự tạo Windows Search, kèm Uninstall, cắt sóng âm luyện nghe & kích âm 200%.",
-    version: "v1.1.0",
+    version: "v1.1.1",
     platform: "exe",
     platformLabel: "Windows (.exe)",
-    fileName: "MazGeter-Setup-1.1.0.exe",
+    fileName: "MazGeter-Setup-1.1.1.exe",
     fileSize: "210.2 MB",
-    updatedAt: "27/11/2026",
+    updatedAt: "25/12/2026",
     repoUrl: "https://github.com/AkaiZed/MazGeter",
     downloadUrl:
-      "https://github.com/AkaiZed/MazGeter/releases/download/v1.1.0/MazGeter-Setup-1.1.0.exe",
+      "https://github.com/AkaiZed/MazGeter/releases/download/v1.1.1/MazGeter-Setup-1.1.1.exe",
     highlights: ["Chọn thư mục cài + Uninstall", "Tự tạo Windows Search", "Nhúng sẵn FFmpeg + yt-dlp + aria2c"],
   },
 ];

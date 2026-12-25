@@ -18,7 +18,7 @@ A website that collects releases (`.exe`, `.apk`, `.zip`) of my personal project
 
 | App | Platform | Status |
 | --- | --- | --- |
-| [MazGeter](https://github.com/AkaiZed/MazGeter) v1.1.0 | Windows | Available from GitHub Releases |
+| [MazGeter](https://github.com/AkaiZed/MazGeter) v1.1.1 | Windows | Available from GitHub Releases |
 | [KonMenu Launcher](https://github.com/AkaiZed/konmenu-launcher) v0.1.0 | Windows | Available from GitHub Releases |
 | RemotePC Mobile | Android | Demo entry, no file yet |
 | AppCar / WebCarMaz | Android | Demo entry, no file yet |
@@ -84,7 +84,7 @@ Trang web tập hợp bản phát hành phần mềm (`.exe`, `.apk`, `.zip`) t�
 
 | Ứng dụng | Nền tảng | Tình trạng |
 | --- | --- | --- |
-| [MazGeter](https://github.com/AkaiZed/MazGeter) v1.1.0 | Windows | Tải được từ GitHub Releases |
+| [MazGeter](https://github.com/AkaiZed/MazGeter) v1.1.1 | Windows | Tải được từ GitHub Releases |
 | [KonMenu Launcher](https://github.com/AkaiZed/konmenu-launcher) v0.1.0 | Windows | Tải được từ GitHub Releases |
 | RemotePC Mobile | Android | Mục demo, chưa có file tải |
 | AppCar / WebCarMaz | Android | Mục demo, chưa có file tải |
